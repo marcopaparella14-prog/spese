@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#E6EBE7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#04060C" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spese">
+<meta name="robots" content="noindex,nofollow">
+<title>Spese</title>
+<link rel="icon" type="image/png" sizes="64x64" href="{{FAVICON}}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ICON180}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="Navigazione">
+    <div class="brand">Spese</div>
+    <button class="nav-btn" data-tab="mese"><span data-ico="mese"></span>Mese</button>
+    <button class="nav-btn" data-tab="mov"><span data-ico="mov"></span>Movimenti</button>
+    <button class="nav-btn" data-tab="anno"><span data-ico="anno"></span>Anno</button>
+    <div class="grow"></div>
+    <button class="add" data-add><span data-ico="plus"></span>Nuova spesa</button>
+    <button class="nav-btn" data-settings><span data-ico="gear"></span>Impostazioni</button>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div id="topLeft" style="display:flex;align-items:center;gap:6px;flex:1;min-width:0"></div>
+      <button class="pill" id="sync" aria-label="Stato sincronizzazione"></button>
+      <button class="icon-btn" data-settings aria-label="Impostazioni" data-ico="gear" style="display:none"></button>
+    </header>
+    <section class="view" id="v-mese" aria-live="polite"></section>
+    <section class="view" id="v-mov"></section>
+    <section class="view" id="v-anno"></section>
+  </main>
+</div>
+
+<nav class="bottomnav" aria-label="Navigazione">
+  <button class="nav-btn" data-tab="mese"><span data-ico="mese"></span>Mese</button>
+  <button class="nav-btn" data-tab="mov"><span data-ico="mov"></span>Movimenti</button>
+  <button class="nav-add" data-add aria-label="Nuova spesa"><span data-ico="plus" style="display:contents"></span></button>
+  <button class="nav-btn" data-tab="anno"><span data-ico="anno"></span>Anno</button>
+  <button class="nav-btn" data-settings><span data-ico="gear"></span>Altro</button>
+</nav>
+
+<dialog id="dlgTx" aria-labelledby="fTitle">
+  <form class="sheet" id="fForm" method="dialog">
+    <div class="grab"></div>
+    <h2 id="fTitle">Nuovo movimento</h2>
+    <div class="seg" id="fType" role="group" aria-label="Tipo">
+      <button type="button" data-t="out" aria-pressed="true">Uscita</button>
+      <button type="button" data-t="in" aria-pressed="false">Entrata</button>
+    </div>
+    <label class="amount"><span aria-hidden="true">€</span><input id="fAmount" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Importo in euro"></label>
+    <label class="field"><span>Descrizione</span><input class="inp" id="fDesc" list="descs" autocomplete="off" placeholder="Es. Benzina, Zara, Cena"></label>
+    <datalist id="descs"></datalist>
+    <div class="field" id="fCatWrap"><span>Categoria</span><div class="chips" id="fCats" role="radiogroup" aria-label="Categoria"></div></div>
+    <label class="field"><span>Data</span><input class="inp" id="fDate" type="date"></label>
+    <div class="err" id="fErr" role="alert"></div>
+    <div class="actions">
+      <button type="button" class="btn danger" id="fDel" hidden>Elimina</button>
+      <button type="button" class="btn" id="fCancel">Annulla</button>
+      <button type="button" class="btn primary" id="fSave">Salva</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgSet" aria-labelledby="sTitle">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h2 id="sTitle">Impostazioni</h2>
+    <p class="muted" id="sState"></p>
+    <div id="sPrev" hidden class="set-note">Questa è un’anteprima con i dati del tuo file. Le modifiche restano solo in questo browser e non arrivano al foglio.</div>
+    <div id="sConn">
+      <label class="field"><span>Indirizzo dello script (App web)</span><input class="inp" id="sUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label class="field"><span>Chiave segreta</span><input class="inp" id="sKey" type="password" autocomplete="off"></label>
+      <div class="err" id="sErr" role="alert"></div>
+      <div class="row-btns"><button type="button" class="btn primary" id="sSave">Collega</button><button type="button" class="btn danger" id="sDisc" hidden>Scollega</button></div>
+    </div>
+    <label class="field"><span>Tema</span><select class="inp" id="sTheme"><option value="auto">Automatico</option><option value="light">Chiaro</option><option value="dark">Scuro</option></select></label>
+    <div class="row-btns"><button type="button" class="btn" id="sCsv">Esporta tutto in CSV</button><button type="button" class="btn" id="sClose">Chiudi</button></div>
+  </div>
+</dialog>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status"></div>
+{{SEED}}
+<script>
+{{JS}}
+</script>
+</body>
+</html>
