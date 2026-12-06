@@ -112,9 +112,11 @@ button{cursor:pointer;background:none;border:0}
 .tape-bars{display:flex;align-items:flex-end;gap:2px;height:84px;position:relative}
 .tape-col{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative;border-radius:4px;cursor:pointer;min-width:0}
 .tape-col{gap:1px}
-.tape-col .stack{flex:1 1 0;min-width:0;max-width:14px;display:flex;flex-direction:column-reverse;gap:0;border-radius:4px 4px 0 0;overflow:hidden}
-.tape-col .sg{flex-basis:0;flex-shrink:1;min-height:3px;display:block}
-.tape-col .sg.in{background:repeating-linear-gradient(135deg,var(--c-entrate) 0 2.5px,transparent 2.5px 5px);box-shadow:inset 0 0 0 1.5px var(--c-entrate)}
+.tape-col .stack{flex:1 1 0;min-width:0;max-width:14px;height:100%;position:relative;display:flex;flex-direction:column-reverse}
+.tape-col .sg{flex:none;display:block;border-radius:2px;box-shadow:0 2px 0 var(--surface)}
+.tape-col .sg:first-child{border-radius:2px;box-shadow:none}
+.tape-col .sg:last-child{border-radius:4px 4px 2px 2px}
+.tape-col .stack.cut::after{content:"";position:absolute;top:4px;left:-2px;right:-2px;height:2px;background:var(--surface);transform:rotate(-14deg)}
 .tape-col .b{flex:1 1 0;min-width:0;max-width:14px}
 .tape-col.today::after{content:"";position:absolute;bottom:-7px;width:min(14px,100%);height:3px;border-radius:3px;background:var(--accent);pointer-events:none}
 .tape-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.74rem;color:var(--ink-2);margin-top:6px}
@@ -562,7 +564,7 @@ function renderMese() {
   for (const t of m.list) { const d = +t.date.slice(8, 10); if (t.date.slice(0, 7) !== ui.mk) continue; cntDay[d]++; if (t.amt < 0) perDay[d] += -t.amt; else incDay[d] += t.amt; }
   const byDay = {};
   for (const x of m.list) { if (x.date.slice(0, 7) === ui.mk) (byDay[+x.date.slice(8, 10)] ||= []).push(x); }
-  const mx = Math.max(...perDay, 1), V = mx * 0.6, top = Math.max(...perDay.map((v, d) => v + (incDay[d] ? V : 0)), 1);
+  const mx = Math.max(...perDay, 1);
   let bars = '';
   for (let d = 1; d <= n; d++) {
     const items = (byDay[d] || []).slice().sort((a, b) => a.amt - b.amt), outs = items.filter(x => x.amt < 0), ins = items.filter(x => x.amt > 0);
@@ -571,10 +573,12 @@ function renderMese() {
       + (items.length > 8 ? `<span class="tl"><i>+${items.length - 8} altri</i></span>` : '')
       + (outs.length > 1 ? `<span class="tl tot"><i>Totale uscite</i><em>${eur(-outs.reduce((s, x) => s + x.amt, 0))}</em></span>` : '');
     const tip = items.length || !future ? `<b>${d} ${MESI[mo - 1]}</b>${lines || '<span class="tl"><i>Nessun movimento</i></span>'}` : '';
-    const segs = outs.slice().sort((a, b) => a.amt - b.amt).map(x => `<span class="sg" style="flex-grow:${-x.amt};background:${colorOf(x.cat)}"></span>`).join('') + (ins.length ? `<span class="sg in" style="flex-grow:${V}"></span>` : '');
-    const h = (perDay[d] + (incDay[d] ? V : 0)) / top * 100;
+    let room = 100, cut = false;
+    const parts = outs.slice().sort((p, q) => p.amt - q.amt).map(x => ({ a: -x.amt, bg: colorOf(x.cat) }));
+    if (incDay[d]) parts.push({ a: incDay[d], bg: 'var(--c-entrate)', in: true });
+    const segs = parts.map(p => { const want = Math.max(p.a / mx * 100, 3), h = Math.min(want, room); if (want > room) cut = true; room -= h; return h > 0 ? `<span class="sg${p.in ? ' in' : ''}" style="height:${h}%;background:${p.bg}"></span>` : ''; }).join('');
     bars += `<div class="tape-col${isCur && d === +TODAY.slice(8) ? ' today' : ''}"${tip ? ` tabindex="0" data-tip="${esc(tip)}"` : ''} aria-label="${d} ${MESI[mo - 1]}: uscite ${eur(perDay[d])}${incDay[d] ? ', entrate ' + eur(incDay[d]) : ''}">
-      ${segs ? `<span class="stack" style="height:${Math.max(5, h)}%">${segs}</span>` : !future ? '<span class="b zero"></span>' : ''}</div>`;
+      ${segs ? `<span class="stack${cut ? ' cut' : ''}">${segs}</span>` : !future ? '<span class="b zero"></span>' : ''}</div>`;
   }
   const sav = m.inc > 0 ? (m.inc - m.exp) / m.inc * 100 : null;
   const list = ui.cat ? m.list.filter(t => t.cat === ui.cat) : m.list;
@@ -586,7 +590,6 @@ function renderMese() {
         <div class="delta">Partenza del mese ${eur(m.start)}</div>
         <div class="tape"><div class="tape-title">Uscite giorno per giorno</div><div class="tape-bars" role="group" aria-label="Uscite giorno per giorno">${bars}</div>
           <div class="tape-axis"><span>1</span><span>${Math.ceil(n / 2)}</span><span>${n}</span></div>
-          <div class="tape-leg"><span><i class="sw-out"></i>Uscite (colore = categoria)</span><span><i class="sw-in"></i>Entrata</span><span><i style="background:var(--ink);opacity:.2;height:3px"></i>Nessun movimento</span></div>
           </div>
       </div>
       <div class="kpis">
@@ -670,7 +673,7 @@ function renderAnno() {
       <div class="card wide"><div class="chead"><h2>Entrate, uscite e saldo mese per mese</h2>${nowBal}</div><div class="legend"><span><i style="background:var(--c-in)"></i>Entrate</span><span><i style="background:var(--c-out)"></i>Uscite</span><span><i style="background:var(--c-bal);height:4px;width:16px;border-radius:3px"></i>Saldo a fine mese</span></div><div class="chart" id="ch1"></div></div>
       <div class="card"><h2>Spese per categoria ${perCat}</h2>${catRows(cats, texp, false)}</div>
       <div class="card"><h2>Mese per mese</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Mese</th><th>Entrate</th><th>Uscite</th><th class="rp">Risp.</th><th>Saldo</th></tr></thead><tbody>
-        ${withData.map(r => `<tr><td>${r.label}${all ? ' ’' + r.mk.slice(2, 4) : ''}</td><td>${eur(r.inc)}</td><td>${eur(r.exp)}</td><td class="rp">${pct(r.inc ? (r.inc - r.exp) / r.inc * 100 : null)}</td><td>${eur(r.end)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nessun dato</td></tr>'}
+        ${withData.slice().reverse().map(r => `<tr><td>${r.label}${all ? ' ’' + r.mk.slice(2, 4) : ''}</td><td>${eur(r.inc)}</td><td>${eur(r.exp)}</td><td class="rp">${pct(r.inc ? (r.inc - r.exp) / r.inc * 100 : null)}</td><td>${eur(r.end)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nessun dato</td></tr>'}
       </tbody></table></div></div></div>`;
   chartBars($('#ch1'), rows);
 }
