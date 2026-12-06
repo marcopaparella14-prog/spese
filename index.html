@@ -50,6 +50,7 @@
 }
 
 *{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{
   background:var(--bg);color:var(--ink);
@@ -160,9 +161,13 @@ button{cursor:pointer;background:none;border:0}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.84rem;margin-bottom:8px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;border-radius:3px;display:block}
-.tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 11px;border-radius:10px;font-size:.82rem;line-height:1.35;max-width:240px;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);opacity:0;transition:opacity .1s}
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 11px;border-radius:10px;font-size:.82rem;line-height:1.35;max-width:300px;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);opacity:0;transition:opacity .1s}
 .tip.on{opacity:1}
-.tip b{display:block}
+.tip b{display:block;margin-bottom:3px}
+.tip .tl{display:flex;justify-content:space-between;gap:14px}
+.tip .tl i{font-style:normal;min-width:0;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tip .tl em{font-style:normal;font-weight:700;white-space:nowrap}
+.tip .tl.tot{margin-top:4px;padding-top:4px;border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}
 table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
 .tbl th{font-weight:600;color:var(--ink-2);text-align:right;padding:6px 6px;font-size:.8rem}
 .tbl td{text-align:right;padding:9px 6px;border-top:1px solid var(--line);white-space:nowrap}
@@ -518,12 +523,16 @@ function renderMese() {
   const [ip, dp] = eur(bal).replace(' €', '').split(',');
   const perDay = Array(n + 1).fill(0), incDay = Array(n + 1).fill(0), cntDay = Array(n + 1).fill(0);
   for (const t of m.list) { const d = +t.date.slice(8, 10); if (t.date.slice(0, 7) !== ui.mk) continue; cntDay[d]++; if (t.amt < 0) perDay[d] += -t.amt; else incDay[d] += t.amt; }
+  const byDay = {};
+  for (const x of m.list) { if (x.date.slice(0, 7) === ui.mk) (byDay[+x.date.slice(8, 10)] ||= []).push(x); }
   const mx = Math.max(...perDay, 1);
-  const elapsed = isCur ? +TODAY.slice(8) : past ? n : 0;
-  const avg = elapsed ? m.list.filter(t => t.amt < 0 && t.date <= TODAY).reduce((s, t) => s - t.amt, 0) / elapsed : 0;
   let bars = '';
   for (let d = 1; d <= n; d++) {
-    const tip = `<b>${d} ${MESI[mo - 1]}</b>${perDay[d] ? 'Uscite ' + eur(perDay[d]) : 'Nessuna uscita'}${incDay[d] ? '<br>Entrate ' + eur(incDay[d]) : ''}`;
+    const items = (byDay[d] || []).slice().sort((a, b) => a.amt - b.amt), outs = items.filter(x => x.amt < 0);
+    const lines = items.slice(0, 8).map(x => `<span class="tl"><i>${esc(x.desc || x.cat)}</i><em>${eur(x.amt, { sign: true })}</em></span>`).join('')
+      + (items.length > 8 ? `<span class="tl"><i>+${items.length - 8} altri</i></span>` : '')
+      + (outs.length > 1 ? `<span class="tl tot"><i>Totale uscite</i><em>${eur(-outs.reduce((s, x) => s + x.amt, 0))}</em></span>` : '');
+    const tip = `<b>${d} ${MESI[mo - 1]}</b>${lines || '<span class="tl"><i>Nessuna spesa</i></span>'}`;
     bars += `<div class="tape-col${isCur && d === +TODAY.slice(8) ? ' today' : ''}" tabindex="0" data-tip="${esc(tip)}" aria-label="${d} ${MESI[mo - 1]}: uscite ${eur(perDay[d])}">
       ${perDay[d] ? `<span class="b" style="height:${Math.max(5, perDay[d] / mx * 100)}%"></span>` : `${ui.mk}-${pad(d)}` <= TODAY ? '<span class="b zero"></span>' : ''}${incDay[d] ? '<span class="inc"></span>' : ''}</div>`;
   }
@@ -537,7 +546,7 @@ function renderMese() {
         <div class="delta">Partenza del mese ${eur(m.start)}</div>
         <div class="tape"><div class="tape-title">Uscite giorno per giorno</div><div class="tape-bars" role="group" aria-label="Uscite giorno per giorno">${bars}</div>
           <div class="tape-axis"><span>1</span><span>${Math.ceil(n / 2)}</span><span>${n}</span></div>
-          <div class="tape-cap">${avg ? `Media ${eur(avg)} al giorno. ` : ''}Ogni barra è un giorno: più è alta, più hai speso. Una base appena accennata è un giorno senza spese. Il trattino blu sotto una colonna è oggi, il pallino un’entrata.</div></div>
+          </div>
       </div>
       <div class="kpis">
         <div class="kpi"><span>Entrate</span><b class="pos">${eur(m.inc, { noCents: m.inc >= 1000 })}</b></div>
