@@ -19,7 +19,7 @@
   color-scheme:light;
   --bg:#F3F5FB; --surface:#FFFFFF; --surface-2:#EBEFF8; --ink:#0B1633; --ink-2:#56627F; --line:#DAE0EE;
   --accent:#1B2F78; --accent-ink:#FFFFFF; --warn:#C2410C;
-  --tip-bg:#0B1633; --tip-ink:#F2F5FD; --tip-dim:#A9B5D3; --tip-line:rgba(255,255,255,.16);
+  --in-a:#2B4CC0; --tip-bg:#0B1633; --tip-ink:#F2F5FD; --tip-dim:#A9B5D3; --tip-line:rgba(255,255,255,.16);
   --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#ec4647; --s-other:#8A9791;
   --c-weekend:#FF0000; --c-auto:#0000FF; --c-shopping:#FF9900; --c-abbonamenti:#00FF00; --c-viaggi:#6FA8DC; --c-salute:#674EA7; --c-extra:#666666;
   --c-spesa:#B30000; --c-mobilita:#E07B00; --c-casa:#783F04;
@@ -31,7 +31,7 @@
   :root:where(:not([data-theme="light"])){
     color-scheme:dark;
     --bg:#04060C; --surface:#0B1222; --surface-2:#131C33; --ink:#E7EDF8; --ink-2:#8E9CBB; --line:#1C2744;
-    --accent:#7BA8FF; --accent-ink:#04101F; --warn:#FF9E70;
+    --accent:#7BA8FF; --accent-ink:#04101F; --warn:#FF9E70; --in-a:#7BA8FF;
     --tip-bg:#1B2A57; --tip-ink:#F2F5FD; --tip-dim:#A9B5D3; --tip-line:rgba(255,255,255,.16);
     --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263; --s-other:#6F7FA3;
   --c-weekend:#FF4D4D; --c-auto:#5C7CFF; --c-shopping:#FFAA33; --c-abbonamenti:#2EE65C; --c-viaggi:#6FA8DC; --c-salute:#9B87E8; --c-extra:#8A93A6;
@@ -43,7 +43,7 @@
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#04060C; --surface:#0B1222; --surface-2:#131C33; --ink:#E7EDF8; --ink-2:#8E9CBB; --line:#1C2744;
-  --accent:#7BA8FF; --accent-ink:#04101F; --warn:#FF9E70;
+  --accent:#7BA8FF; --accent-ink:#04101F; --warn:#FF9E70; --in-a:#7BA8FF;
     --tip-bg:#1B2A57; --tip-ink:#F2F5FD; --tip-dim:#A9B5D3; --tip-line:rgba(255,255,255,.16);
   --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263; --s-other:#6F7FA3;
   --c-weekend:#FF4D4D; --c-auto:#5C7CFF; --c-shopping:#FFAA33; --c-abbonamenti:#2EE65C; --c-viaggi:#6FA8DC; --c-salute:#9B87E8; --c-extra:#8A93A6;
@@ -114,10 +114,11 @@ button{cursor:pointer;background:none;border:0}
 .tape-col{gap:1px}
 .tape-col .b{flex:1 1 0;min-width:0;max-width:14px;background:var(--ink);opacity:.82;border-radius:4px 4px 0 0;min-height:0}
 .tape-col.today::after{content:"";position:absolute;bottom:-7px;width:min(14px,100%);height:3px;border-radius:3px;background:var(--accent);pointer-events:none}
-.tape-col .b.in{background:var(--c-in);opacity:1;height:58%}
-.tape-col:hover .b.in,.tape-col:focus-visible .b.in{background:var(--c-in);filter:brightness(1.12)}
+.tape-col .b.in{background:repeating-linear-gradient(135deg,var(--in-a) 0 2.5px,transparent 2.5px 5px);box-shadow:inset 0 0 0 1.5px var(--in-a);opacity:1;height:58%}
+.tape-col:hover .b.in,.tape-col:focus-visible .b.in{background:repeating-linear-gradient(135deg,var(--in-a) 0 2.5px,transparent 2.5px 5px);filter:brightness(1.15)}
 .tape-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.74rem;color:var(--ink-2);margin-top:6px}
 .tape-leg span{display:inline-flex;align-items:center;gap:6px}
+.tape-leg i.sw-in{background:repeating-linear-gradient(135deg,var(--in-a) 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1.5px var(--in-a)}
 .tape-leg i{width:10px;height:10px;border-radius:3px;display:block}
 .tape-col .b.zero{height:3px;border-radius:2px;opacity:.2;max-width:14px}
 .tape-col:hover .b,.tape-col:focus-visible .b{opacity:1;background:var(--accent)}
@@ -134,10 +135,10 @@ button{cursor:pointer;background:none;border:0}
 .cat-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;align-items:center}
 .cat-row:first-of-type{border-top:0}
 .cat-row .n{display:flex;align-items:center;gap:8px;font-weight:600;min-width:0}
-.cat-row .n .dot{width:10px;height:10px;border-radius:3px;flex:none}
+.cat-row .n .dot{width:13px;height:13px;border-radius:4px;flex:none}
 .cat-row .v{font-weight:600;text-align:right}
 .cat-row .v em{font-style:normal;color:var(--ink-2);font-weight:500;font-size:.82rem;margin-left:6px}
-.cat-row .track{grid-column:1/-1;height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.cat-row .track{grid-column:1/-1;height:11px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--ink-2)) 18%,var(--surface-2));overflow:hidden}
 .cat-row .fill{height:100%;border-radius:99px;min-width:3px}
 .cat-row[aria-pressed="true"]{background:var(--surface-2);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:10px}
 
@@ -178,7 +179,7 @@ button{cursor:pointer;background:none;border:0}
 .tip .tl i.k::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--sw,transparent);flex:none}
 .tip .tl i.k.nosw::before{display:none}
 .tip .tl em.big{font-size:1rem}
-.tip .tl.in em{color:var(--c-in)}
+.tip .tl.in em{color:#8DB4FF}
 .tip .tl.sep{margin-top:5px;padding-top:7px;border-top:1px solid var(--tip-line)}
 .tip .tl i{font-style:normal;min-width:0;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tip .tl em{font-style:normal;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
@@ -266,6 +267,13 @@ dialog[open] .sheet{animation:up .22s cubic-bezier(.2,.8,.2,1)}
 .yr-sw{order:3;flex-basis:100%;margin-top:2px}
 @media (min-width:900px){.yr-sw{order:0;flex-basis:auto;margin:0 0 0 6px}}
 @media (max-width:480px){.rp{display:none}.tbl{font-size:.82rem}}
+
+.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.chead h2{margin:0}
+.nowbal{text-align:right;margin-left:auto}
+.nowbal span{display:block;font-size:.76rem;color:var(--ink-2);font-weight:500}
+.nowbal b{display:block;font-size:1.25rem;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.chead{margin-bottom:10px}
 
 </style>
 </head>
@@ -376,6 +384,7 @@ const eur = (v, o = {}) => {
   const s = (neg ? '−' : (o.sign && v > 0 ? '+' : '')) + intIt(i) + (o.noCents ? '' : ',' + d) + ' €';
   return s;
 };
+const pct = v => v == null ? '—' : v < -100 ? '< −100%' : Math.round(v) + '%';
 const kfmt = v => Math.abs(v) >= 1000 ? (v / 1000).toString().replace('.', ',') + 'k' : String(v);
 const mkOfDate = d => d.slice(0, 7);
 const mkOfSheet = n => { const m = /^([A-Za-zÀ-ú]{3})(\d\d)$/.exec(n || ''); if (!m) return null; const i = MESI3.indexOf(m[1]); return i < 0 ? null : `20${m[2]}-${pad(i + 1)}`; };
@@ -504,7 +513,7 @@ function opDelete(id, orig) {
 const txHtml = t => {
   const c = colorOf(t.cat), inc = t.amt > 0;
   return `<button class="tx${t.pending ? ' pending' : ''}" data-id="${esc(t.id)}" style="--c:${c}">
-    <span class="ic" style="background:color-mix(in srgb,${c} 26%,var(--surface))">${esc((t.cat || '?')[0])}</span>
+    <span class="ic" style="background:color-mix(in srgb,${c} 62%,var(--surface));box-shadow:inset 0 0 0 2px ${c}">${esc((t.cat || '?')[0])}</span>
     <span class="t"><b>${esc(t.desc || t.cat)}</b><span>${esc(t.cat)}${t.label ? ' · ' + esc(t.label) : ''}</span></span>
     <span class="a${inc ? ' in' : ''}">${eur(t.amt, { sign: true })}</span></button>`;
 };
@@ -523,7 +532,7 @@ function catRows(cats, total, pressable) {
   const rows = Object.entries(cats).sort((a, b) => b[1] - a[1]);
   if (!rows.length) return `<div class="empty">Nessuna spesa in questo periodo.</div>`;
   return rows.map(([c, v]) => { const p = total ? v / total * 100 : 0;
-    return `<div class="cat-row" ${pressable ? `role="button" tabindex="0" data-cat="${esc(c)}" aria-pressed="${ui.cat === c}"` : ''}>
+    return `<div class="cat-row" style="--c:${colorOf(c)}" ${pressable ? `role="button" tabindex="0" data-cat="${esc(c)}" aria-pressed="${ui.cat === c}"` : ''}>
       <span class="n"><i class="dot" style="background:${colorOf(c)}"></i>${esc(c)}</span>
       <span class="v">${eur(v)}<em>${p < 1 ? '<1' : Math.round(p)}%</em></span>
       <span class="track"><span class="fill" style="display:block;width:${p}%;background:${colorOf(c)}"></span></span></div>`; }).join('');
@@ -572,13 +581,13 @@ function renderMese() {
         <div class="delta">Partenza del mese ${eur(m.start)}</div>
         <div class="tape"><div class="tape-title">Uscite giorno per giorno</div><div class="tape-bars" role="group" aria-label="Uscite giorno per giorno">${bars}</div>
           <div class="tape-axis"><span>1</span><span>${Math.ceil(n / 2)}</span><span>${n}</span></div>
-          <div class="tape-leg"><span><i style="background:var(--ink)"></i>Uscite</span><span><i style="background:var(--c-in)"></i>Entrata</span><span><i style="background:var(--ink);opacity:.2;height:3px"></i>Nessun movimento</span></div>
+          <div class="tape-leg"><span><i style="background:var(--ink)"></i>Uscite</span><span><i class="sw-in"></i>Entrata</span><span><i style="background:var(--ink);opacity:.2;height:3px"></i>Nessun movimento</span></div>
           </div>
       </div>
       <div class="kpis">
         <div class="kpi"><span>Entrate</span><b class="pos">${eur(m.inc)}</b></div>
         <div class="kpi"><span>Uscite</span><b>${eur(m.exp)}</b></div>
-        <div class="kpi"><span>Risparmio</span><b class="${sav == null ? '' : sav < 0 ? 'neg' : 'pos'}">${sav == null ? '—' : Math.round(sav) + '%'}</b></div>
+        <div class="kpi"><span>Risparmio</span><b class="${sav == null ? '' : sav < 0 ? 'neg' : 'pos'}">${pct(sav)}</b></div>
       </div>
     </div>
     <div class="card"><h2>Dove sono andati i soldi</h2>${catRows(m.cats, m.exp, true)}</div>
@@ -626,10 +635,10 @@ function chartBars(el, rows) {
     rows.forEach((r, i) => { if (r.has) s += `<circle cx="${x(i)}" cy="${y(r.end)}" r="4" fill="var(--c-bal)" stroke="var(--surface)" stroke-width="2"/>`; });
   }
   rows.forEach((r, i) => {
-    const sv = r.inc ? Math.round((r.inc - r.exp) / r.inc * 100) : null;
+    const sv = r.inc ? (r.inc - r.exp) / r.inc * 100 : null;
     const row = (k, v, sw, cls = '') => `<span class="tl ${cls}"><i class="k${sw ? '' : ' nosw'}"${sw ? ` style="--sw:${sw}"` : ''}>${k}</i><em>${v}</em></span>`;
     const tip = `<b>${r.full}</b>` + row('Entrate', eur(r.inc), 'var(--c-in)') + row('Uscite', eur(r.exp), 'var(--c-out)')
-      + row('Risparmio', sv == null ? '—' : sv + '%', '', 'sep') + (r.has ? row('Saldo a fine mese', eur(r.end), 'var(--c-bal)') : '');
+      + row('Risparmio', pct(sv), '', 'sep') + (r.has ? row('Saldo a fine mese', eur(r.end), 'var(--c-bal)') : '');
     s += `<rect class="hit" x="${L + gw * i}" y="${T}" width="${gw}" height="${ih + B}" data-tip="${esc(tip)}"/>`;
   });
   el.innerHTML = s + '</svg>';
@@ -642,15 +651,21 @@ function renderAnno() {
   const tinc = rows.reduce((s, r) => s + r.inc, 0), texp = rows.reduce((s, r) => s + r.exp, 0), cats = {};
   rows.forEach(r => Object.entries(idx[r.mk]?.cats || {}).forEach(([c, v]) => cats[c] = (cats[c] || 0) + v));
   const withData = rows.filter(r => r.has), lastR = withData[withData.length - 1];
+  let nowBal = '';
+  if (lastR) {
+    const isNow = all || +y === +CUR.slice(0, 4), cm = isNow && idx[CUR] ? M(CUR) : null;
+    const v = cm ? cm.start + cm.list.filter(t => t.date <= TODAY).reduce((a, t) => a + t.amt, 0) : lastR.end;
+    nowBal = `<div class="nowbal"><span>${isNow ? 'Saldo attuale' : 'Saldo a fine anno'}</span><b>${eur(v)}</b></div>`;
+  }
   $('#v-anno').innerHTML = `<div class="kpis" style="margin-bottom:14px">
       <div class="kpi"><span>Entrate ${per}</span><b class="pos">${eur(tinc)}</b></div>
       <div class="kpi"><span>Uscite ${per}</span><b>${eur(texp)}</b></div>
-      <div class="kpi"><span>Risparmio</span><b class="${tinc && tinc < texp ? 'neg' : 'pos'}">${tinc ? Math.round((tinc - texp) / tinc * 100) + '%' : '—'}</b></div></div>
+      <div class="kpi"><span>Risparmio</span><b class="${tinc && tinc < texp ? 'neg' : 'pos'}">${pct(tinc ? (tinc - texp) / tinc * 100 : null)}</b></div></div>
     <div class="grid year-grid">
-      <div class="card wide"><h2>Entrate, uscite e saldo mese per mese</h2><div class="legend"><span><i style="background:var(--c-in)"></i>Entrate</span><span><i style="background:var(--c-out)"></i>Uscite</span><span><i style="background:var(--c-bal);height:4px;width:16px;border-radius:3px"></i>Saldo a fine mese</span></div><div class="chart" id="ch1"></div></div>
+      <div class="card wide"><div class="chead"><h2>Entrate, uscite e saldo mese per mese</h2>${nowBal}</div><div class="legend"><span><i style="background:var(--c-in)"></i>Entrate</span><span><i style="background:var(--c-out)"></i>Uscite</span><span><i style="background:var(--c-bal);height:4px;width:16px;border-radius:3px"></i>Saldo a fine mese</span></div><div class="chart" id="ch1"></div></div>
       <div class="card"><h2>Spese per categoria ${perCat}</h2>${catRows(cats, texp, false)}</div>
       <div class="card"><h2>Mese per mese</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Mese</th><th>Entrate</th><th>Uscite</th><th class="rp">Risp.</th><th>Saldo</th></tr></thead><tbody>
-        ${withData.map(r => `<tr><td>${r.label}${all ? ' ’' + r.mk.slice(2, 4) : ''}</td><td>${eur(r.inc)}</td><td>${eur(r.exp)}</td><td class="rp">${r.inc ? Math.round((r.inc - r.exp) / r.inc * 100) + '%' : '—'}</td><td>${eur(r.end)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nessun dato</td></tr>'}
+        ${withData.map(r => `<tr><td>${r.label}${all ? ' ’' + r.mk.slice(2, 4) : ''}</td><td>${eur(r.inc)}</td><td>${eur(r.exp)}</td><td class="rp">${pct(r.inc ? (r.inc - r.exp) / r.inc * 100 : null)}</td><td>${eur(r.end)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nessun dato</td></tr>'}
       </tbody></table></div></div></div>`;
   chartBars($('#ch1'), rows);
 }
