@@ -202,10 +202,10 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
 .yr-sw button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
 /* dialog */
-dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none;margin:0}
+dialog{width:100%;overflow:hidden;border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none;margin:0}
 dialog::backdrop{background:rgba(8,14,11,.55);backdrop-filter:blur(2px)}
 .sheet{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-radius:26px 26px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));
-  max-height:94dvh;overflow:auto;box-shadow:0 -20px 50px -20px rgba(0,0,0,.5)}
+  max-height:94dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box;width:100%;box-shadow:0 -20px 50px -20px rgba(0,0,0,.5)}
 dialog[open] .sheet{animation:up .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
@@ -289,6 +289,14 @@ dialog[open] .sheet{animation:up .22s cubic-bezier(.2,.8,.2,1)}
 .cic .pm{width:66%;height:66%;display:block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 
 .month-nav h1#mTitle{width:8.3em;flex:0 1 auto;text-align:center}
+
+html,body{overflow-x:hidden;max-width:100%}
+body:has(dialog[open]){overflow:hidden}
+.sheet *{min-width:0}
+.sheet input,.sheet select{max-width:100%;font-size:max(16px,1em)}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;min-height:48px;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
+.chips{max-width:100%}
 
 </style>
 </head>
@@ -591,7 +599,7 @@ function renderMese() {
   for (const t of m.list) { const d = +t.date.slice(8, 10); if (t.date.slice(0, 7) !== ui.mk) continue; cntDay[d]++; if (t.amt < 0) perDay[d] += -t.amt; else incDay[d] += t.amt; }
   const byDay = {};
   for (const x of m.list) { if (x.date.slice(0, 7) === ui.mk) (byDay[+x.date.slice(8, 10)] ||= []).push(x); }
-  const tots = perDay.map((v, d) => Math.max(v, incDay[d])).filter(v => v > 0).sort((a, b) => a - b), q = f => tots[Math.floor((tots.length - 1) * f)] || 1, mx = Math.max(1, Math.min(tots[tots.length - 1] || 1, Math.max(q(.75), 2 * q(.5))));
+  const mx = Math.max(1, ...perDay);
   let bars = '';
   for (let d = 1; d <= n; d++) {
     const items = (byDay[d] || []).slice().sort((a, b) => a.amt - b.amt), outs = items.filter(x => x.amt < 0), ins = items.filter(x => x.amt > 0);
