@@ -23,7 +23,7 @@
   --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#ec4647; --s-other:#8A9791;
   --c-weekend:#FF0000; --c-auto:#0000FF; --c-shopping:#FF9900; --c-abbonamenti:#00FF00; --c-viaggi:#6FA8DC; --c-salute:#674EA7; --c-extra:#666666;
   --c-spesa:#B30000; --c-mobilita:#E07B00; --c-casa:#783F04;
-  --c-in:#00B050; --c-out:#FF0000; --c-bal:#1155CC;
+  --c-in:#0A7B3A; --c-out:#FF0000; --c-bal:#1155CC; --c-entrate:#0A7B3A; --pos:#0A7B3A;
   --shadow:0 1px 0 rgba(11,22,51,.05),0 12px 32px -18px rgba(11,22,51,.30);
   --r-lg:22px; --r-md:14px; --r-sm:9px;
 }
@@ -36,7 +36,7 @@
     --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263; --s-other:#6F7FA3;
   --c-weekend:#FF4D4D; --c-auto:#5C7CFF; --c-shopping:#FFAA33; --c-abbonamenti:#2EE65C; --c-viaggi:#6FA8DC; --c-salute:#9B87E8; --c-extra:#8A93A6;
   --c-spesa:#E03A3A; --c-mobilita:#E8913A; --c-casa:#B5651D;
-  --c-in:#2FD07A; --c-out:#FF5A5A; --c-bal:#5B8CFF;
+  --c-in:#1B9A50; --c-out:#FF5A5A; --c-bal:#5B8CFF; --c-entrate:#1B9A50; --pos:#3CCB7A;
     --shadow:0 1px 0 rgba(0,0,0,.4),0 16px 36px -20px rgba(0,0,0,.85);
   }
 }
@@ -48,7 +48,7 @@
   --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263; --s-other:#6F7FA3;
   --c-weekend:#FF4D4D; --c-auto:#5C7CFF; --c-shopping:#FFAA33; --c-abbonamenti:#2EE65C; --c-viaggi:#6FA8DC; --c-salute:#9B87E8; --c-extra:#8A93A6;
   --c-spesa:#E03A3A; --c-mobilita:#E8913A; --c-casa:#B5651D;
-  --c-in:#2FD07A; --c-out:#FF5A5A; --c-bal:#5B8CFF;
+  --c-in:#1B9A50; --c-out:#FF5A5A; --c-bal:#5B8CFF; --c-entrate:#1B9A50; --pos:#3CCB7A;
   --shadow:0 1px 0 rgba(0,0,0,.4),0 16px 36px -20px rgba(0,0,0,.85);
 }
 
@@ -112,16 +112,18 @@ button{cursor:pointer;background:none;border:0}
 .tape-bars{display:flex;align-items:flex-end;gap:2px;height:84px;position:relative}
 .tape-col{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative;border-radius:4px;cursor:pointer;min-width:0}
 .tape-col{gap:1px}
-.tape-col .b{flex:1 1 0;min-width:0;max-width:14px;background:var(--ink);opacity:.82;border-radius:4px 4px 0 0;min-height:0}
+.tape-col .stack{flex:1 1 0;min-width:0;max-width:14px;display:flex;flex-direction:column-reverse;gap:0;border-radius:4px 4px 0 0;overflow:hidden}
+.tape-col .sg{flex-basis:0;flex-shrink:1;min-height:3px;display:block}
+.tape-col .sg.in{background:repeating-linear-gradient(135deg,var(--c-entrate) 0 2.5px,transparent 2.5px 5px);box-shadow:inset 0 0 0 1.5px var(--c-entrate)}
+.tape-col .b{flex:1 1 0;min-width:0;max-width:14px}
 .tape-col.today::after{content:"";position:absolute;bottom:-7px;width:min(14px,100%);height:3px;border-radius:3px;background:var(--accent);pointer-events:none}
-.tape-col .b.in{background:repeating-linear-gradient(135deg,var(--ink) 0 2.5px,transparent 2.5px 5px);box-shadow:inset 0 0 0 1.5px var(--ink);opacity:.82;height:58%}
-.tape-col:hover .b.in,.tape-col:focus-visible .b.in{background:repeating-linear-gradient(135deg,var(--ink) 0 2.5px,transparent 2.5px 5px);filter:brightness(1.15)}
 .tape-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.74rem;color:var(--ink-2);margin-top:6px}
 .tape-leg span{display:inline-flex;align-items:center;gap:6px}
-.tape-leg i.sw-in{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tape-leg i.sw-in{background:repeating-linear-gradient(135deg,var(--c-entrate) 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1.5px var(--c-entrate)}
+.tape-leg i.sw-out{background:linear-gradient(90deg,var(--c-auto) 0 33%,var(--c-shopping) 33% 66%,var(--c-weekend) 66%)}
 .tape-leg i{width:10px;height:10px;border-radius:3px;display:block}
-.tape-col .b.zero{height:3px;border-radius:2px;opacity:.2;max-width:14px}
-.tape-col:hover .b,.tape-col:focus-visible .b{opacity:1;background:var(--accent)}
+.tape-col .b.zero{height:3px;border-radius:2px;opacity:.2;max-width:14px;background:var(--ink)}
+.tape-col:hover .stack,.tape-col:focus-visible .stack{filter:brightness(1.18)}
 .tape-axis{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink-2);margin-top:8px}
 .tape-cap{font-size:.82rem;color:var(--ink-2);margin-top:8px}
 
@@ -129,7 +131,7 @@ button{cursor:pointer;background:none;border:0}
 .kpi{background:var(--surface);border-radius:var(--r-md);padding:12px 12px 13px;box-shadow:var(--shadow);min-width:0}
 .kpi span{display:block;font-size:.78rem;color:var(--ink-2);font-weight:500}
 .kpi b{display:block;font-size:clamp(.95rem,4.6vw,1.15rem);font-weight:700;letter-spacing:-.02em;margin-top:2px;white-space:nowrap}
-.kpi b.pos{color:var(--accent)} .kpi b.neg{color:var(--warn)}
+.kpi b.pos{color:var(--pos)} .kpi b.neg{color:var(--warn)}
 
 /* category bars */
 .cat-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;align-items:center}
@@ -155,7 +157,7 @@ button{cursor:pointer;background:none;border:0}
 .tx .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tx .t span{font-size:.8rem;color:var(--ink-2)}
 .tx .a{font-weight:700;white-space:nowrap}
-.tx .a.in{color:var(--accent)}
+.tx .a.in{color:var(--pos)}
 .tx.pending .a::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--s4);margin-right:7px}
 .empty{padding:28px 8px;text-align:center;color:var(--ink-2)}
 .empty b{display:block;color:var(--ink);margin-bottom:4px}
@@ -176,10 +178,11 @@ button{cursor:pointer;background:none;border:0}
 .tip b{display:block;font-size:1rem;font-weight:700;margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid var(--tip-line);text-transform:capitalize}
 .tip .tl{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:2.5px 0}
 .tip .tl i.k{display:inline-flex;align-items:center;gap:8px;color:var(--tip-dim)}
+.tip .tl i.k.t{color:var(--tip-ink)}
 .tip .tl i.k::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--sw,transparent);flex:none}
 .tip .tl i.k.nosw::before{display:none}
 .tip .tl em.big{font-size:1rem}
-.tip .tl.in em{color:#8DB4FF}
+.tip .tl.in em{color:#5FE39B}
 .tip .tl.sep{margin-top:5px;padding-top:7px;border-top:1px solid var(--tip-line)}
 .tip .tl i{font-style:normal;min-width:0;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tip .tl em{font-style:normal;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
@@ -360,7 +363,7 @@ const MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','
 const MESI3 = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
 const CATS = ['Weekend','Auto','Shopping','Abbonamenti','Viaggi','Salute','Extra'];
 const KNOWN = ['weekend','auto','shopping','abbonamenti','viaggi','salute','extra','spesa','mobilita','casa'];
-const colorOf = c => { if (c === 'Entrate') return 'var(--accent)'; const k = String(c).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); return KNOWN.includes(k) ? `var(--c-${k})` : 'var(--s-other)'; };
+const colorOf = c => { if (c === 'Entrate') return 'var(--c-entrate)'; const k = String(c).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); return KNOWN.includes(k) ? `var(--c-${k})` : 'var(--s-other)'; };
 const PREVIEW = !!window.__SEED__;
 const LS = { cfg: 'ge_cfg', base: PREVIEW ? 'ge_preview' : 'ge_demo', live: 'ge_live', theme: 'ge_theme' };
 const ICON = {
@@ -417,7 +420,7 @@ let cfg = PREVIEW ? null : load(LS.cfg, null);
 let live = !!(cfg && cfg.url && cfg.key);
 let base, queue = [], viewTx = [], idx = {}, minMk = '', maxMk = '';
 const TODAY = todayStr(), CUR = mkOfDate(TODAY);
-const ui = { tab: 'mese', mk: CUR, year: +CUR.slice(0, 4), cat: null, q: '', fc: '', fm: '', limit: 60, loading: false, sync: 'ok' };
+const ui = { tab: 'mese', mk: CUR, year: 'all', cat: null, q: '', fc: '', fm: '', limit: 60, loading: false, sync: 'ok' };
 
 function initData() {
   if (live) { const c = load(LS.live, null); base = c?.base || { opening: 0, tx: [] }; queue = c?.queue || []; ui.loading = !c?.base; }
@@ -546,30 +549,32 @@ function renderTop() {
   } else {
     const years = [...new Set(Object.keys(idx).map(k => +k.slice(0, 4)))].sort();
     el.innerHTML = ui.tab === 'mov' ? `<div class="month-nav"><h1>Movimenti</h1></div>`
-      : `<div class="month-nav"><h1>Anno</h1></div><div class="yr-sw">${(years.length ? years : [ui.year]).map(y => `<button data-year="${y}" aria-pressed="${y === ui.year}">${y}</button>`).join('')}${years.length > 1 ? `<button data-year="all" aria-pressed="${ui.year === 'all'}">Tutto</button>` : ''}</div>`;
+      : `<div class="month-nav"><h1>Anno</h1></div><div class="yr-sw"><button data-year="all" aria-pressed="${ui.year === 'all'}">Tutto</button>${years.map(y => `<button data-year="${y}" aria-pressed="${y === ui.year}">${y}</button>`).join('')}</div>`;
   }
 }
 
 function renderMese() {
   const m = M(ui.mk), { y, m: mo } = mkParts(ui.mk), n = new Date(y, mo, 0).getDate();
   const isCur = ui.mk === CUR, past = ui.mk < CUR;
-  const upTo = m.list.filter(t => t.date <= TODAY).reduce((s, t) => s + t.amt, 0);
-  const bal = isCur ? m.start + upTo : m.end, label = isCur ? 'Saldo attuale' : past ? 'Saldo a fine mese' : 'Saldo previsto a fine mese';
+  const bal = m.end, label = isCur ? 'Saldo attuale' : past ? 'Saldo a fine mese' : 'Saldo previsto a fine mese';
   const [ip, dp] = eur(bal).replace(' €', '').split(',');
   const perDay = Array(n + 1).fill(0), incDay = Array(n + 1).fill(0), cntDay = Array(n + 1).fill(0);
   for (const t of m.list) { const d = +t.date.slice(8, 10); if (t.date.slice(0, 7) !== ui.mk) continue; cntDay[d]++; if (t.amt < 0) perDay[d] += -t.amt; else incDay[d] += t.amt; }
   const byDay = {};
   for (const x of m.list) { if (x.date.slice(0, 7) === ui.mk) (byDay[+x.date.slice(8, 10)] ||= []).push(x); }
-  const mx = Math.max(...perDay, 1);
+  const mx = Math.max(...perDay, 1), V = mx * 0.6, top = Math.max(...perDay.map((v, d) => v + (incDay[d] ? V : 0)), 1);
   let bars = '';
   for (let d = 1; d <= n; d++) {
-    const items = (byDay[d] || []).slice().sort((a, b) => a.amt - b.amt), outs = items.filter(x => x.amt < 0);
-    const lines = items.slice(0, 8).map(x => `<span class="tl${x.amt > 0 ? ' in' : ''}"><i>${esc(x.desc || x.cat)}</i><em>${eur(x.amt, { sign: true })}</em></span>`).join('')
+    const items = (byDay[d] || []).slice().sort((a, b) => a.amt - b.amt), outs = items.filter(x => x.amt < 0), ins = items.filter(x => x.amt > 0);
+    const dateStr = `${ui.mk}-${pad(d)}`, future = dateStr > TODAY;
+    const lines = items.slice(0, 8).map(x => `<span class="tl${x.amt > 0 ? ' in' : ''}"><i class="k t" style="--sw:${colorOf(x.cat)}">${esc(x.desc || x.cat)}</i><em>${eur(x.amt, { sign: true })}</em></span>`).join('')
       + (items.length > 8 ? `<span class="tl"><i>+${items.length - 8} altri</i></span>` : '')
       + (outs.length > 1 ? `<span class="tl tot"><i>Totale uscite</i><em>${eur(-outs.reduce((s, x) => s + x.amt, 0))}</em></span>` : '');
-    const tip = `<b>${d} ${MESI[mo - 1]}</b>${lines || '<span class="tl"><i>Nessun movimento</i></span>'}`;
-    bars += `<div class="tape-col${isCur && d === +TODAY.slice(8) ? ' today' : ''}" tabindex="0" data-tip="${esc(tip)}" aria-label="${d} ${MESI[mo - 1]}: uscite ${eur(perDay[d])}${incDay[d] ? ', entrate ' + eur(incDay[d]) : ''}">
-      ${incDay[d] ? '<span class="b in"></span>' : ''}${perDay[d] ? `<span class="b" style="height:${Math.max(5, perDay[d] / mx * 100)}%"></span>` : !incDay[d] && `${ui.mk}-${pad(d)}` <= TODAY ? '<span class="b zero"></span>' : ''}</div>`;
+    const tip = items.length || !future ? `<b>${d} ${MESI[mo - 1]}</b>${lines || '<span class="tl"><i>Nessun movimento</i></span>'}` : '';
+    const segs = outs.slice().sort((a, b) => a.amt - b.amt).map(x => `<span class="sg" style="flex-grow:${-x.amt};background:${colorOf(x.cat)}"></span>`).join('') + (ins.length ? `<span class="sg in" style="flex-grow:${V}"></span>` : '');
+    const h = (perDay[d] + (incDay[d] ? V : 0)) / top * 100;
+    bars += `<div class="tape-col${isCur && d === +TODAY.slice(8) ? ' today' : ''}"${tip ? ` tabindex="0" data-tip="${esc(tip)}"` : ''} aria-label="${d} ${MESI[mo - 1]}: uscite ${eur(perDay[d])}${incDay[d] ? ', entrate ' + eur(incDay[d]) : ''}">
+      ${segs ? `<span class="stack" style="height:${Math.max(5, h)}%">${segs}</span>` : !future ? '<span class="b zero"></span>' : ''}</div>`;
   }
   const sav = m.inc > 0 ? (m.inc - m.exp) / m.inc * 100 : null;
   const list = ui.cat ? m.list.filter(t => t.cat === ui.cat) : m.list;
@@ -581,7 +586,7 @@ function renderMese() {
         <div class="delta">Partenza del mese ${eur(m.start)}</div>
         <div class="tape"><div class="tape-title">Uscite giorno per giorno</div><div class="tape-bars" role="group" aria-label="Uscite giorno per giorno">${bars}</div>
           <div class="tape-axis"><span>1</span><span>${Math.ceil(n / 2)}</span><span>${n}</span></div>
-          <div class="tape-leg"><span><i style="background:var(--ink)"></i>Uscite</span><span><i class="sw-in"></i>Entrata</span><span><i style="background:var(--ink);opacity:.2;height:3px"></i>Nessun movimento</span></div>
+          <div class="tape-leg"><span><i class="sw-out"></i>Uscite (colore = categoria)</span><span><i class="sw-in"></i>Entrata</span><span><i style="background:var(--ink);opacity:.2;height:3px"></i>Nessun movimento</span></div>
           </div>
       </div>
       <div class="kpis">
@@ -653,8 +658,8 @@ function renderAnno() {
   const withData = rows.filter(r => r.has), lastR = withData[withData.length - 1];
   let nowBal = '';
   if (lastR) {
-    const isNow = all || +y === +CUR.slice(0, 4), cm = isNow && idx[CUR] ? M(CUR) : null;
-    const v = cm ? cm.start + cm.list.filter(t => t.date <= TODAY).reduce((a, t) => a + t.amt, 0) : lastR.end;
+    const isNow = all || +y === +CUR.slice(0, 4);
+    const v = isNow && idx[CUR] ? idx[CUR].end : lastR.end;
     nowBal = `<div class="nowbal"><span>${isNow ? 'Saldo attuale' : 'Saldo a fine anno'}</span><b>${eur(v)}</b></div>`;
   }
   $('#v-anno').innerHTML = `<div class="kpis" style="margin-bottom:14px">
