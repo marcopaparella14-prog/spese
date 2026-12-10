@@ -255,8 +255,15 @@ dialog[open] .sheet{animation:up .22s cubic-bezier(.2,.8,.2,1)}
   .cats-card{display:flex;flex-direction:column}
   .cats-scroll{overflow-y:auto;flex:1;min-height:0;margin:0 -6px;padding:0 6px}
   .mese-grid .col-l{display:grid;gap:14px}
-  .hero{padding:26px 26px 22px}
-  .tape-bars{height:110px}
+  .hero{padding:26px 26px 22px;display:flex;flex-direction:column}
+  .hero .tape{flex:1;min-height:0;display:flex;flex-direction:column}
+  .tape-bars{height:auto;flex:1;min-height:110px}
+  .tape-axis{margin-top:22px}
+  .cats-scroll{scrollbar-width:thin;scrollbar-color:var(--ink-2) transparent}
+  .cats-scroll::-webkit-scrollbar{width:6px}
+  .cats-scroll::-webkit-scrollbar-thumb{background:var(--ink-2);border-radius:3px;opacity:.6}
+  .cats-card{position:relative}
+  .cats-card.more::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;border-radius:0 0 var(--r,24px) var(--r,24px);background:linear-gradient(to bottom,transparent,var(--surface));pointer-events:none}
   .kpi b{font-size:1.4rem}
   .year-grid{grid-template-columns:1fr 1fr}
   .year-grid .wide{grid-column:1/-1}
@@ -739,7 +746,15 @@ function render() {
   if (ui.loading) { $('#v-' + ui.tab).innerHTML = '<div class="card empty"><b>Carico i dati dal foglio…</b>Alla prima apertura può servire qualche secondo.</div>'; setSync(ui.sync); return; }
   if (ui.tab === 'mese') renderMese(); else if (ui.tab === 'mov') renderMov(); else renderAnno();
   setSync(ui.sync);
+  moreFade();
 }
+// dissolvenza in fondo alla lista categorie, solo se c'è altro da scorrere
+function moreFade() {
+  const sc = $('.cats-scroll'); if (!sc) return;
+  sc.parentElement.classList.toggle('more', sc.scrollHeight - sc.scrollTop - sc.clientHeight > 3);
+}
+document.addEventListener('scroll', e => { if (e.target.classList?.contains('cats-scroll')) moreFade(); }, true);
+addEventListener('resize', moreFade);
 
 /* ============ tooltip & toast ============ */
 const tip = $('#tip'); let tipT;
