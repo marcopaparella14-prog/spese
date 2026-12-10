@@ -75,7 +75,7 @@ button{cursor:pointer;background:none;border:0}
 .main{min-width:0;padding:max(14px,env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));max-width:1180px;width:100%;margin:0 auto}
 .topbar{display:flex;align-items:center;gap:8px;margin-bottom:14px;min-width:0}
 .month-nav{display:flex;align-items:center;gap:4px;flex:1;min-width:0}
-.month-nav h1{font-size:clamp(1.05rem,5vw,1.35rem);font-weight:700;letter-spacing:-.02em;min-width:0;text-transform:capitalize;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.month-nav h1{font-size:clamp(1.05rem,5vw,1.35rem);font-weight:700;letter-spacing:-.02em;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icon-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink);flex:none}
 .icon-btn:hover{background:var(--surface-2)}
 .icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -239,8 +239,8 @@ dialog[open] .sheet{animation:up .22s cubic-bezier(.2,.8,.2,1)}
 
 /* ---------- desktop ---------- */
 @media (min-width:900px){
-  .app{grid-template-columns:230px 1fr}
-  .rail{display:flex;flex-direction:column;gap:6px;padding:28px 16px;position:sticky;top:0;height:100dvh;border-right:1px solid var(--line)}
+  .app{display:block}
+  .rail{display:flex;flex-direction:column;gap:6px;padding:28px 16px;position:fixed;left:0;top:0;bottom:0;width:230px;box-sizing:border-box;overflow-y:auto;background:var(--bg);z-index:5;border-right:1px solid var(--line)}
   .rail .brand{font-weight:800;font-size:1.2rem;letter-spacing:-.03em;padding:0 12px 18px}
   .rail .nav-btn{flex:none;flex-direction:row;gap:12px;justify-content:flex-start;font-size:1rem;padding:12px 14px;border-radius:12px}
   .rail .nav-btn[aria-current="page"]{background:var(--surface)}
@@ -248,9 +248,12 @@ dialog[open] .sheet{animation:up .22s cubic-bezier(.2,.8,.2,1)}
   .rail .add{margin:10px 0;background:var(--accent);color:var(--accent-ink);justify-content:center;font-weight:700;border-radius:14px;padding:14px;display:flex;gap:8px;align-items:center}
   .rail .add svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round}
   .bottomnav{display:none}
-  .main{min-width:0;padding:32px 36px 48px}
+  .main{min-width:0;padding:32px 36px 48px;margin-left:230px;width:auto;max-width:none}
   .month-nav h1{font-size:1.7rem}
-  .mese-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+  .mese-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:440px;align-items:stretch}
+  .mese-grid>.card{min-height:0;height:440px}
+  .cats-card{display:flex;flex-direction:column}
+  .cats-scroll{overflow-y:auto;flex:1;min-height:0;margin:0 -6px;padding:0 6px}
   .mese-grid .col-l{display:grid;gap:14px}
   .hero{padding:26px 26px 22px}
   .tape-bars{height:110px}
@@ -290,13 +293,25 @@ dialog[open] .sheet{animation:up .22s cubic-bezier(.2,.8,.2,1)}
 
 .month-nav h1#mTitle{width:8.3em;flex:0 1 auto;text-align:center}
 
-html,body{overflow-x:hidden;max-width:100%}
+html,body{overflow-x:clip;max-width:100%}
 body:has(dialog[open]){overflow:hidden}
 .sheet *{min-width:0}
 .sheet input,.sheet select{max-width:100%;font-size:max(16px,1em)}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;min-height:48px;text-align:left}
 input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
 .chips{max-width:100%}
+
+.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis.k4 .kpi:nth-child(3){grid-column:auto;display:block}
+.kpis.k4 .kpi:nth-child(3) b{margin-top:2px}
+.set-row{flex-wrap:nowrap;align-items:stretch;gap:8px}
+.set-row .inp,.set-row .btn{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;height:48px;box-sizing:border-box;padding:0 10px;margin:0}
+.set-row .inp{flex:1 1 0;min-width:0}
+.set-row .btn{flex:1 1 0;min-width:0;white-space:nowrap}
+
+.set-row .tema{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.set-row .tema select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0;background:none}
 
 </style>
 </head>
@@ -305,8 +320,8 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
   <aside class="rail" aria-label="Navigazione">
     <div class="brand">Monitoraggio spese</div>
     <button class="nav-btn" data-tab="mese"><span data-ico="mese"></span>Mese</button>
-    <button class="nav-btn" data-tab="mov"><span data-ico="mov"></span>Movimenti</button>
     <button class="nav-btn" data-tab="anno"><span data-ico="anno"></span>Anno</button>
+    <button class="nav-btn" data-tab="mov"><span data-ico="mov"></span>Movimenti</button>
     <div class="grow"></div>
     <button class="add" data-add><span data-ico="plus"></span>Nuova spesa</button>
     <button class="nav-btn" data-settings><span data-ico="gear"></span>Impostazioni</button>
@@ -325,9 +340,9 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
 
 <nav class="bottomnav" aria-label="Navigazione">
   <button class="nav-btn" data-tab="mese"><span data-ico="mese"></span>Mese</button>
-  <button class="nav-btn" data-tab="mov"><span data-ico="mov"></span>Movimenti</button>
-  <button class="nav-add" data-add aria-label="Nuova spesa"><span data-ico="plus" style="display:contents"></span></button>
   <button class="nav-btn" data-tab="anno"><span data-ico="anno"></span>Anno</button>
+  <button class="nav-add" data-add aria-label="Nuova spesa"><span data-ico="plus" style="display:contents"></span></button>
+  <button class="nav-btn" data-tab="mov"><span data-ico="mov"></span>Movimenti</button>
   <button class="nav-btn" data-settings><span data-ico="gear"></span>Altro</button>
 </nav>
 
@@ -365,8 +380,10 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
       <div class="err" id="sErr" role="alert"></div>
       <div class="row-btns"><button type="button" class="btn primary" id="sSave">Collega</button><button type="button" class="btn danger" id="sDisc" hidden>Scollega</button></div>
     </div>
-    <label class="field"><span>Tema</span><select class="inp" id="sTheme"><option value="auto">Automatico</option><option value="light">Chiaro</option><option value="dark">Scuro</option></select></label>
-    <div class="row-btns"><button type="button" class="btn" id="sCsv">Esporta tutto in CSV</button><button type="button" class="btn" id="sClose">Chiudi</button></div>
+    <div class="row-btns set-row">
+      <label class="btn tema">Tema<select id="sTheme" aria-label="Tema"><option value="auto">Automatico</option><option value="light">Chiaro</option><option value="dark">Scuro</option></select></label>
+      <button type="button" class="btn" id="sClose">Chiudi</button>
+    </div>
   </div>
 </dialog>
 
@@ -584,9 +601,9 @@ function renderTop() {
     el.innerHTML = `<div class="month-nav"><button class="icon-btn" data-mnav="-1" aria-label="Mese precedente" ${ui.mk <= minMk ? 'disabled style="opacity:.3"' : ''}>${ICON.prev}</button>
       <h1 id="mTitle">${mkLabel(ui.mk)}</h1><button class="icon-btn" data-mnav="1" aria-label="Mese successivo" ${ui.mk >= maxMk ? 'disabled style="opacity:.3"' : ''}>${ICON.next}</button></div>`;
   } else {
-    const years = [...new Set(Object.keys(idx).map(k => +k.slice(0, 4)))].sort();
+    const years = [...new Set(Object.keys(idx).map(k => +k.slice(0, 4)))].sort((a, b) => b - a);
     el.innerHTML = ui.tab === 'mov' ? `<div class="month-nav"><h1>Movimenti</h1></div>`
-      : `<div class="month-nav"><h1>Anno</h1></div><div class="yr-sw"><button data-year="all" aria-pressed="${ui.year === 'all'}">Tutto</button>${years.map(y => `<button data-year="${y}" aria-pressed="${y === ui.year}">${y}</button>`).join('')}</div>`;
+      : `<div class="month-nav"><h1>${ui.year === 'all' ? 'Tutti gli anni' : 'Anno ' + ui.year}</h1></div><div class="yr-sw"><button data-year="all" aria-pressed="${ui.year === 'all'}">Tutto</button>${years.map(y => `<button data-year="${y}" aria-pressed="${y === ui.year}">${y}</button>`).join('')}</div>`;
   }
 }
 
@@ -619,24 +636,22 @@ function renderMese() {
   }
   const sav = m.inc > 0 ? (m.inc - m.exp) / m.inc * 100 : null;
   const list = ui.cat ? m.list.filter(t => t.cat === ui.cat) : m.list;
-  $('#v-mese').innerHTML = `<div class="grid mese-grid">
-    <div class="col-l">
+  $('#v-mese').innerHTML = `<div class="kpis" style="margin-bottom:14px">
+      <div class="kpi"><span>Entrate</span><b class="pos">${eur(m.inc)}</b></div>
+      <div class="kpi"><span>Uscite</span><b class="out">${eur(m.exp)}</b></div>
+      <div class="kpi"><span>Risparmio</span><b>${pct(sav)}</b></div>
+    </div>
+    <div class="grid mese-grid">
       <div class="card hero">
         <div class="lbl">${label}</div>
         <div class="big">${bal < 0 ? '−' : ''}${bal < 0 ? ip.replace('−', '') : ip}<small>,${dp} €</small></div>
         <div class="delta">Partenza del mese ${eur(m.start)}</div>
         <div class="tape"><div class="tape-title">Uscite giorno per giorno</div><div class="tape-bars" role="group" aria-label="Uscite giorno per giorno">${bars}</div>
           <div class="tape-axis"><span>1</span><span>${Math.ceil(n / 2)}</span><span>${n}</span></div>
-          </div>
+        </div>
       </div>
-      <div class="kpis">
-        <div class="kpi"><span>Entrate</span><b class="pos">${eur(m.inc)}</b></div>
-        <div class="kpi"><span>Uscite</span><b class="out">${eur(m.exp)}</b></div>
-        <div class="kpi"><span>Risparmio</span><b>${pct(sav)}</b></div>
-      </div>
+      <div class="card cats-card"><h2>Dove sono andati i soldi</h2><div class="cats-scroll">${catRows(m.cats, m.exp, true)}</div></div>
     </div>
-    <div class="card"><h2>Dove sono andati i soldi</h2>${catRows(m.cats, m.exp, true)}</div>
-  </div>
   <div class="card" style="margin-top:14px"><h2>${ui.cat ? esc(ui.cat) + ' · ' + MESI[mo - 1] : 'Movimenti del mese'} ${ui.cat ? '<button class="pill" data-clearcat style="margin-left:6px">Mostra tutto ✕</button>' : ''}</h2>
     ${listHtml(list, { emptyTitle: 'Questo mese è ancora vuoto' })}</div>`;
 }
@@ -696,18 +711,19 @@ function renderAnno() {
   const tinc = rows.reduce((s, r) => s + r.inc, 0), texp = rows.reduce((s, r) => s + r.exp, 0), cats = {};
   rows.forEach(r => Object.entries(idx[r.mk]?.cats || {}).forEach(([c, v]) => cats[c] = (cats[c] || 0) + v));
   const withData = rows.filter(r => r.has), lastR = withData[withData.length - 1];
-  let nowBal = '';
+  let nowBal = '<div class="kpi"><span>Saldo attuale</span><b>—</b></div>';
   if (lastR) {
     const isNow = all || +y === +CUR.slice(0, 4);
     const v = isNow && idx[CUR] ? idx[CUR].end : lastR.end;
-    nowBal = `<div class="nowbal"><span>${isNow ? 'Saldo attuale' : 'Saldo a fine anno'}</span><b>${eur(v)}</b></div>`;
+    nowBal = `<div class="kpi"><span>${isNow ? 'Saldo attuale' : 'Saldo a fine anno'}</span><b>${eur(v)}</b></div>`;
   }
-  $('#v-anno').innerHTML = `<div class="kpis" style="margin-bottom:14px">
+  $('#v-anno').innerHTML = `<div class="kpis k4" style="margin-bottom:14px">
+      ${nowBal}
       <div class="kpi"><span>Entrate ${per}</span><b class="pos">${eur(tinc)}</b></div>
       <div class="kpi"><span>Uscite ${per}</span><b class="out">${eur(texp)}</b></div>
       <div class="kpi"><span>Risparmio</span><b>${pct(tinc ? (tinc - texp) / tinc * 100 : null)}</b></div></div>
     <div class="grid year-grid">
-      <div class="card wide"><div class="chead"><h2>Entrate, uscite e saldo mese per mese</h2>${nowBal}</div><div class="legend"><span><i style="background:var(--c-in)"></i>Entrate</span><span><i style="background:var(--c-out)"></i>Uscite</span><span><i style="background:var(--c-bal);height:4px;width:16px;border-radius:3px"></i>Saldo a fine mese</span></div><div class="chart" id="ch1"></div></div>
+      <div class="card wide"><h2>Entrate, uscite e saldo mese per mese</h2><div class="legend"><span><i style="background:var(--c-in)"></i>Entrate</span><span><i style="background:var(--c-out)"></i>Uscite</span><span><i style="background:var(--c-bal);height:4px;width:16px;border-radius:3px"></i>Saldo a fine mese</span></div><div class="chart" id="ch1"></div></div>
       <div class="card"><h2>Spese per categoria ${perCat}</h2>${catRows(cats, texp, false)}</div>
       <div class="card"><h2>Mese per mese</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Mese</th><th>Entrate</th><th>Uscite</th><th class="rp">Risp.</th><th>Saldo</th></tr></thead><tbody>
         ${withData.slice().reverse().map(r => `<tr><td>${r.label}${all ? ' ’' + r.mk.slice(2, 4) : ''}</td><td class="pos">${eur(r.inc)}</td><td class="out">${eur(r.exp)}</td><td class="rp">${pct(r.inc ? (r.inc - r.exp) / r.inc * 100 : null)}</td><td>${eur(r.end)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nessun dato</td></tr>'}
@@ -800,7 +816,7 @@ $('#sSave').addEventListener('click', async () => {
 $('#sDisc').addEventListener('click', () => { if (!confirm('Scollegare il foglio? Torni ai dati demo su questo dispositivo (il foglio non viene toccato).')) return; try { localStorage.removeItem(LS.cfg); localStorage.removeItem(LS.live); } catch {} cfg = null; live = false; initData(); recompute(); render(); dset.close(); });
 $('#sTheme').addEventListener('change', e => { store(LS.theme, e.target.value); applyTheme(); });
 $('#sClose').addEventListener('click', () => dset.close());
-$('#sCsv').addEventListener('click', () => {
+$('#sCsv')?.addEventListener('click', () => {
   const rows = [...viewTx].sort((a, b) => a.date.localeCompare(b.date)).map(t => [t.date.split('-').reverse().join('/'), t.desc, t.cat, String(t.amt).replace('.', ',')]);
   const csv = '﻿' + [['Data', 'Descrizione', 'Categoria', 'Importo'], ...rows].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = `spese-${TODAY}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
